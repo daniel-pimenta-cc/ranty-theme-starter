@@ -199,6 +199,10 @@ a:focus-visible {
 
 /* --- prose: the rendered Markdown body ----------------------------------- */
 
+.prose {
+  margin-top: calc(var(--step) * 1.25);
+}
+
 .prose > * + * {
   margin-top: 1.2em;
 }
