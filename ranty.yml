@@ -1,0 +1,9 @@
+# Site profile. Every key is optional; invalid values are dropped, not fatal.
+display_name: Your Name
+role: what you do
+bio: One or two sentences about this blog. Shown under your name on the index.
+default_locale: en
+accent: "#3B5BDB"
+links:
+  github: your-handle
+  website: https://example.com

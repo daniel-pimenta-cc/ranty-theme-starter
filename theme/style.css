@@ -1,0 +1,319 @@
+/* ---------------------------------------------------------------------------
+   Starter theme — deliberately plain. It is a correct skeleton to restyle, not a
+   design to keep. Change the tokens below first; most of the look follows from them.
+
+   Web fonts go here, as an @import on the FIRST line of this file. A <link> in the
+   template is stripped by the sanitizer. Example:
+   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+   --------------------------------------------------------------------------- */
+
+:root {
+  --bg: #ffffff;
+  --fg: #16181d;
+  --muted: #646b78;
+  --line: #e4e6ea;
+  --accent: #3b5bdb;
+
+  --font-body: ui-serif, Georgia, 'Times New Roman', serif;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
+
+  --measure: 38rem;
+  --step: 1.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101215;
+    --fg: #e8eaee;
+    --muted: #949bab;
+    --line: #272b32;
+    --accent: #8ea6f5;
+  }
+}
+
+/* --- base ---------------------------------------------------------------- */
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: calc(var(--step) * 2) 1.25rem calc(var(--step) * 3);
+}
+
+/* --- masthead ------------------------------------------------------------ */
+
+.masthead {
+  margin-bottom: calc(var(--step) * 2);
+}
+
+.masthead__name {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+.masthead__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.masthead__bio {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* --- index list ---------------------------------------------------------- */
+
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post {
+  display: grid;
+  gap: 1rem;
+  padding: var(--step) 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Two columns once there is room for a thumbnail beside the text. */
+@media (min-width: 34rem) {
+  .post:has(.post__image) {
+    grid-template-columns: 8rem 1fr;
+    align-items: start;
+  }
+}
+
+.post__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.post__title {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  margin: 0 0 0.35rem;
+}
+
+.post__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post__title a:hover {
+  color: var(--accent);
+}
+
+.post__meta {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.post__excerpt {
+  color: var(--muted);
+  margin: 0;
+}
+
+.empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* --- tags ---------------------------------------------------------------- */
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+
+.tag {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+}
+
+/* --- post page ----------------------------------------------------------- */
+
+.backlink {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  margin-bottom: var(--step);
+}
+
+.backlink a {
+  text-decoration: none;
+}
+
+.post-header__title {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  margin: var(--step) 0;
+}
+
+/* --- prose: the rendered Markdown body ----------------------------------- */
+
+.prose > * + * {
+  margin-top: 1.2em;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  line-height: 1.25;
+  margin-top: 2em;
+}
+
+.prose h2 {
+  font-size: 1.4rem;
+}
+
+.prose h3 {
+  font-size: 1.15rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.prose :not(pre) > code {
+  background: var(--line);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+/* Syntax highlighting arrives with inline colours; the block's own background is
+   the theme's job, so it is reset here to keep the page coherent. */
+.prose pre {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.45em 0.7em;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose th {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.5em 0;
+}
+
+/* Wide content must scroll inside itself, never push the page sideways. */
+.prose table,
+.prose pre {
+  max-width: 100%;
+}
+
+/* --- footer -------------------------------------------------------------- */
+
+.footer {
+  margin-top: calc(var(--step) * 2);
+  padding-top: var(--step);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
