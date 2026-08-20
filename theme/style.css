@@ -2,8 +2,9 @@
    Starter theme — deliberately plain. It is a correct skeleton to restyle, not a
    design to keep. Change the tokens below first; most of the look follows from them.
 
-   Web fonts go here, as an @import on the FIRST line of this file. A <link> in the
-   template is stripped by the sanitizer. Example:
+   Web fonts go here, as an @import on the FIRST line of this file — a <link> in the
+   template is stripped. Only Google Fonts is allowed by the content policy; other font
+   hosts are blocked. Example:
    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
    --------------------------------------------------------------------------- */
 

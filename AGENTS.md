@@ -38,6 +38,14 @@ Nothing else exists. There is no `page`, no `author`, no `collections`, no `cont
 
 Most recent first, capped at 500. `posts.size`, `posts.first` and `posts.last` work.
 
+**But `{{ posts.first.title }}` renders empty** — this engine resolves `first`/`last` only
+on their own, not as a step in a longer path. To use the latest post, bind it first:
+
+```liquid
+{% assign latest = posts.first %}{{ latest.title }}   ✓
+{{ posts.first.title }}                               ✗ renders nothing
+```
+
 Each item, and `post` in `post.liquid`, has:
 
 | Field | Notes |
@@ -65,12 +73,15 @@ sanitized. Style it by scoping CSS to its wrapper — it contains `h2`–`h4`, `
 `<head>` or `<body>`. The platform wraps your output and injects your stylesheet itself.
 
 **`<link>`, `<meta>`, `<style>` and `<script>` are stripped from your HTML.** All CSS goes
-in `style.css`. To use a web font, `@import` it at the top of `style.css` — Google Fonts is
-allowed by the content policy. A `<link>` to a font in your template silently disappears.
+in `style.css`. To use a web font, `@import` it on the **first line** of `style.css`. Only
+**Google Fonts** is permitted by the content policy (`fonts.googleapis.com` /
+`fonts.gstatic.com`) — any other font host is blocked, and a `<link>` in your template
+silently disappears.
 
-**Attributes are filtered.** You may use `class`, `id`, `data-*`, `role`, `lang`,
-`datetime`, `title` and `aria-*`. Anything else — including every `on*` handler — is
-removed. Inline `style=` on your own elements is not reliable; use `style.css`.
+**Attributes.** Each tag keeps its normal ones — `href` on `<a>`, `src`/`alt`/`width` on
+`<img>`, `colspan` on `<td>`, and so on. On top of those, `class`, `id`, `data-*`, `role`,
+`lang`, `datetime`, `title` and `aria-*` work on **any** tag. Inline `style=` and every
+`on*` handler are removed, so all styling belongs in `style.css`.
 
 **No `{% include %}`.** File access is blocked. Each template is one file.
 
