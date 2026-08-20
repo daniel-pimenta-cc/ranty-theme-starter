@@ -80,8 +80,9 @@ silently disappears.
 
 **Attributes.** Each tag keeps its normal ones — `href` on `<a>`, `src`/`alt`/`width` on
 `<img>`, `colspan` on `<td>`, and so on. On top of those, `class`, `id`, `data-*`, `role`,
-`lang`, `datetime`, `title` and `aria-*` work on **any** tag. Inline `style=` and every
-`on*` handler are removed, so all styling belongs in `style.css`.
+`lang`, `datetime`, `title` and `aria-*` work on **any** tag. Every `on*` handler is
+removed, and so is inline `style=` — **except on `<span>` and `<pre>`**, where the syntax
+highlighter's own colours live. Treat `style.css` as the only place your styling belongs.
 
 **No `{% include %}`.** File access is blocked. Each template is one file.
 
